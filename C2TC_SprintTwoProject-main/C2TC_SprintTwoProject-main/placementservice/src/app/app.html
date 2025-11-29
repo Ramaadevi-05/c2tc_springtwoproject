@@ -1,0 +1,95 @@
+<div class="container">
+
+  <h1>Placement Management System</h1>
+
+  <form (ngSubmit)="addPlacement()" class="form-box">
+
+    <div class="row">
+      <div class="col">
+        <label>Student Name</label>
+        <input type="text" [(ngModel)]="placementForm.studentName" name="studentName" required />
+      </div>
+
+      <div class="col">
+        <label>Register Number</label>
+        <input type="text" [(ngModel)]="placementForm.registerNumber" name="registerNumber" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Department</label>
+        <input type="text" [(ngModel)]="placementForm.department" name="department" required />
+      </div>
+
+      <div class="col">
+        <label>CGPA</label>
+        <input type="text" [(ngModel)]="placementForm.cgpa" name="cgpa" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Company Name</label>
+        <input type="text" [(ngModel)]="placementForm.companyName" name="companyName" required />
+      </div>
+
+      <div class="col">
+        <label>Job Role</label>
+        <input type="text" [(ngModel)]="placementForm.jobRole" name="jobRole" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Placement Status</label>
+        <select [(ngModel)]="placementForm.placementStatus" name="placementStatus">
+          <option value="Placed">Placed</option>
+          <option value="Not Placed">Not Placed</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="add-btn">Add Placement</button>
+
+  </form>
+
+  <h2>Placement Records</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Student</th>
+        <th>Reg. No</th>
+        <th>Dept</th>
+        <th>CGPA</th>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of placements">
+        <td>{{ p.id }}</td>
+        <td>{{ p.studentName }}</td>
+        <td>{{ p.registerNumber }}</td>
+        <td>{{ p.department }}</td>
+        <td>{{ p.cgpa }}</td>
+        <td>{{ p.companyName }}</td>
+        <td>{{ p.jobRole }}</td>
+        <td>{{ p.placementStatus }}</td>
+
+        <td>
+          <button class="delete-btn" *ngIf="p.id" (click)="deletePlacement(p.id!)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
